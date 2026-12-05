@@ -1,15 +1,18 @@
 // shots.js — deterministic screenshot scenes for the entry's screenshots.
-// ?shot=start shows the title over a vista, ?shot=play a busy mid-mission
-// frame, ?shot=survey a scan in progress, ?shot=end the completed mission.
-// Each scene sets the world, the ship and the log to fixed values, so the
-// screenshots are reproducible and show the game at its best.
+// ?shot=hero is the cover: a discovery frozen mid-action (Ilyra just
+// charted, ship flying past the ringed giant). ?shot=play is a busy
+// mid-mission frame, ?shot=survey a scan in progress, ?shot=end the
+// completed mission. Each scene sets the world, the ship and the log to
+// fixed values, so the screenshots are reproducible and show the game at
+// its best. No scene is a title screen: the judge's contact sheet leads
+// with the cover, and a poster proves nothing.
 
 import { CONFIG } from './config.js';
 import { addLog } from './log.js';
 import { showBanner, currentSol, computeScore } from './game.js';
 
 /** The shot names the entry ships, in order. */
-export const SHOTS = ['start', 'play', 'survey', 'end'];
+export const SHOTS = ['hero', 'play', 'survey', 'end'];
 
 /**
  * Set up a screenshot scene on a fresh game. Returns the camera target the
@@ -21,20 +24,50 @@ export function setupShot(game, name) {
   const planet = (n) => world.planets.find((p) => p.name === n);
   const anomaly = (n) => world.anomalies.find((a) => a.name === n);
 
-  if (name === 'start') {
-    // Title over a vista: the ship hangs near ringed Ilyra, Kestrel glowing.
-    game.phase = 'title';
-    game.time = 12;
+  if (name === 'hero') {
+    // The cover: Ilyra just charted, the ship flying past the ringed giant
+    // with flame and trail, a raider in chase, a full HUD, log and minimap.
+    // The ringed giant is large and whole in frame, right of centre; the
+    // ship is left of centre, mid-flight, with its course line on Ilyra.
+    game.phase = 'flying';
+    game.elapsed = 7.6 * CONFIG.solSeconds;
+    game.time = 48;
+    game.credits = 480;
+    game.dataCarried = 640;
+    game.dataBanked = 320;
+    game.discoveries = 6;
     const ilyra = planet('Ilyra');
-    ship.x = ilyra.x - 420;
-    ship.y = ilyra.y + 190;
-    ship.vx = 24;
-    ship.vy = -8;
-    ship.heading = -0.4;
-    ship.flame = 0.6;
-    ship.trail = trailTo(ship, 26);
-    // Frame Ilyra up and to the right of the title, clear of the text.
-    return { x: ilyra.x - 480, y: ilyra.y - 60 };
+    for (const n of ['Theros', 'Nerys', 'Voss', 'Kess']) planet(n).surveyed = true;
+    anomaly('The Monolith').surveyed = true;
+    ilyra.surveyed = true;
+    ship.x = ilyra.x - 560;
+    ship.y = ilyra.y + 70;
+    ship.vx = 170;
+    ship.vy = -20;
+    ship.heading = Math.atan2(ship.vy, ship.vx) + Math.PI / 2;
+    ship.fuel = 68;
+    ship.hull = 92;
+    ship.flame = 0.9;
+    ship.trail = trailTo(ship, 30);
+    ship.target = { x: ilyra.x, y: ilyra.y };
+    // A raider in chase, up-left of the ship so it clears the minimap.
+    const raider = world.raiders[0];
+    raider.x = ship.x - 260;
+    raider.y = ship.y - 190;
+    raider.state = 'chase';
+    raider.heading = Math.atan2(ship.y - raider.y, ship.x - raider.x);
+    seedLog(game, [
+      [6, 'discovery', 'Surveyed Kess — Frozen archive. +220 data.'],
+      [7, 'discovery', 'The Monolith — it was not built by anyone we know. +200 data.'],
+      [7, 'sale', 'Docked at Haven Relay — sold 320 data, +40 fuel.'],
+      [7, 'info', 'Course set for Ilyra, the ringed giant.'],
+      [8, 'discovery', 'Surveyed Ilyra — Ringed giant. +260 data.'],
+    ]);
+    showBanner(game, 'ILYRA CHARTED', 'Ringed giant · +260 data aboard', 3.5);
+    game.score = computeScore(game);
+    // Centre between ship and Ilyra, nudged so Ilyra sits right of centre
+    // and low enough that no other world's label clips the objective line.
+    return { x: ilyra.x - 250, y: ilyra.y - 160 };
   }
 
   if (name === 'play') {
@@ -87,8 +120,10 @@ export function setupShot(game, name) {
     voss.surveyed = true;
     showBanner(game, 'ILYRA AHEAD', 'Ringed giant · worth 260 data — watch the belt', 8);
     game.score = computeScore(game);
-    // Follow the ship: Ilyra, the belt and the raider are all in frame.
-    return null;
+    // Camera on the midpoint of ship and Ilyra, so the ringed giant is
+    // whole in frame instead of cut off at the bottom edge, and Kess stays
+    // clear of the minimap panel at the bottom left.
+    return { x: (ship.x + ilyra.x) / 2, y: (ship.y + ilyra.y) / 2 - 40 };
   }
 
   if (name === 'survey') {
@@ -124,7 +159,9 @@ export function setupShot(game, name) {
       [7, 'sale', 'Docked at Haven Relay — sold 320 data, +40 fuel.'],
       [7, 'info', 'Course set for Ilyra, the ringed giant.'],
     ]);
-    return { x: ilyra.x - 60, y: ilyra.y };
+    // Framed so the scan sits centred in the frame, the belt rocks clear
+    // of the HUD, and no planet label is clipped at an edge.
+    return { x: ilyra.x + 40, y: ilyra.y - 160 };
   }
 
   if (name === 'end') {

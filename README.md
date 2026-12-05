@@ -30,7 +30,7 @@ Or open `game/index.html` from any static file server. Node 22 or later is all y
 ## Layout
 
 - `game/` — the playable game: `index.html`, `style.css`, and `src/` (one file per job: `config`, `world`, `ship`, `input`, `audio`, `log`, `game`, `render`, `shots`, `main`)
-- `screenshots/` — 4 screenshots taken from the game's own code (`?shot=start|play|survey|end`)
+- `screenshots/` — 4 screenshots taken from the game's own code (`?shot=hero|play|survey|end`)
 - `main.ts` — the hand-in program: copies `game/` and `screenshots/` to `/output` and writes `dossier.json`
 - `vendor/makefun-game.ts` — the make.fun dossier library, copied from the kit unchanged
 - `serve.ts` — a tiny static server for local play-testing

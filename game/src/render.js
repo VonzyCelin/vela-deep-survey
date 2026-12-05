@@ -439,7 +439,7 @@ function drawHud(ctx, game, w, h) {
     ctx.fillStyle = color;
     ctx.fillRect(x, 30, 110 * Math.max(0, Math.min(1, value / max)), 8);
     ctx.fillStyle = '#e8eef7';
-    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.font = '700 13px system-ui, sans-serif';
     ctx.fillText(text, x + 118, 34);
     x += 215;
   };
@@ -450,14 +450,14 @@ function drawHud(ctx, game, w, h) {
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillText('CREDITS', x, 24);
   ctx.fillStyle = '#ffd166';
-  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.font = '700 17px system-ui, sans-serif';
   ctx.fillText(`${Math.round(game.credits)} cr`, x, 40);
   x += 110;
   ctx.fillStyle = '#93a4c0';
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillText('DATA', x, 24);
   ctx.fillStyle = '#c9a2ff';
-  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.font = '700 17px system-ui, sans-serif';
   ctx.fillText(`${game.dataCarried} ⬆ ${game.dataBanked}`, x, 40);
   x += 120;
 
@@ -465,7 +465,7 @@ function drawHud(ctx, game, w, h) {
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillText('CHART', x, 24);
   ctx.fillStyle = '#7dffa8';
-  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.font = '700 17px system-ui, sans-serif';
   ctx.fillText(`${chartPct}%`, x, 40);
   x += 70;
   ctx.fillStyle = '#93a4c0';
@@ -473,7 +473,7 @@ function drawHud(ctx, game, w, h) {
   ctx.fillText('TIME', x, 24);
   const left = solsLeft(game);
   ctx.fillStyle = left < 2 ? '#ff6b5a' : '#e8eef7';
-  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.font = '700 17px system-ui, sans-serif';
   ctx.fillText(`${left.toFixed(1)} sol`, x, 40);
 
   // Score, right-aligned.
@@ -482,13 +482,13 @@ function drawHud(ctx, game, w, h) {
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillText('SCORE', w - 26, 24);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 16px system-ui, sans-serif';
+  ctx.font = '700 19px system-ui, sans-serif';
   ctx.fillText(`${game.score.toLocaleString('en-US')}`, w - 26, 41);
   ctx.textAlign = 'left';
 
   // Objective line under the bar.
   ctx.fillStyle = 'rgba(230, 238, 255, 0.85)';
-  ctx.font = '12px system-ui, sans-serif';
+  ctx.font = '13px system-ui, sans-serif';
   let objective;
   if (game.phase === 'complete') objective = 'Mission complete — the Kestrel Reach is charted.';
   else if (game.phase === 'failed') objective = game.failReason || 'Mission failed.';

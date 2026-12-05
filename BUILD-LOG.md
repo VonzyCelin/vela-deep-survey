@@ -117,6 +117,52 @@ vela-deep-survey/
 - No network, no libraries, no build step; all art is code, all sound is synth.
 - Nothing was submitted, no wallet connected, no fee paid, no keypair used.
 
+## Revision — screenshots rebuilt for resubmission (2026-12-05 ~17:10 WIB)
+
+Round 1 result: rank 688 of 8,971, 66.06% win rate — graded clean, but
+outside the top 200 that advance to the final. Feed research (make.fun
+bounty page + board around our rank) found the strongest entries share:
+one dominant hero moment (a large ringed planet, ship mid-flight, dotted
+course), a quantified HUD strip readable at a glance, a discovery frozen
+mid-action with the payoff visible, grouped labelled panels + minimap +
+dated log, and legibility at thumbnail size. Weaknesses: title/start
+screen as the cover, a hero planet cut off at the frame edge, zero-state
+numbers, dense unreadable tables, clipped labels.
+
+Changes in this revision (same game, no redesign):
+- `game/src/shots.js`: the `start` title scene is gone. New `hero` cover
+  scene (?shot=hero): Ilyra just charted — "ILYRA CHARTED / Ringed giant
+  · +260 data aboard" banner, ship flying past the ringed giant with
+  flame, trail and course line, a raider in chase, 6/10 sites surveyed,
+  HUD 68 fuel / 92 hull / 480 cr / 640↑320 data / 60% chart / 12,960
+  score, full survey log, minimap. Camera framed so Ilyra is large and
+  whole, Ondar fully visible top-left, no label clipped or overlapping
+  the objective line. `play` re-framed on the ship–Ilyra midpoint so
+  Ilyra is whole (was cut off at the bottom) and Kess stays clear of the
+  minimap; `survey` re-centred so the scan ring sits mid-frame and no
+  belt rock smudges the HUD. `end` unchanged (mission-complete proof).
+- `game/src/render.js`: HUD value numerals enlarged for thumbnail
+  legibility (credits/data/chart/time 15→17px bold, score 16→19px,
+  fuel/hull values 12→13px bold, objective line 12→13px). No layout
+  change; the game still plays exactly as before.
+- `shots.json` + `README.md`: `1-start.jpg` (?shot=start) replaced by
+  `1-hero.jpg` (?shot=hero). The title screen itself is untouched in
+  real play (phase `title` on launch); only the screenshot scenes
+  changed. Every screenshot is still a real render of the game's own
+  code, staged the same way as before.
+- Re-shot with Playwright Chromium 1255 at 1280×720 (script in
+  /tmp/vela-shots/shoot.mjs, scratch only): 1-hero 72,720 B,
+  2-play 68,767 B, 3-survey 65,565 B, 4-end 50,181 B — all under the
+  256 KiB cap, all eyeballed in this session.
+- Verification: `MAKEFUN_OUTPUT_DIR=out|out2 node main.ts` twice →
+  byte-identical outputs (dossier.json 424,576 B, schema
+  makefun/dossier/v1); game 13 files / 77,750 B, 18 output entries /
+  759,559 B — inside every cap. Live play-test: launch with Space,
+  4 s W+D thrust, fuel 100→90, score 80, zero page/console/network
+  errors. Local commit only — not pushed, not submitted by this session;
+  the parent bundles transcripts and resubmits before the round 2
+  cutoff (2026-12-06T00:00:00Z / 07:00 WIB).
+
 ## Still to do (parent agent)
 
 1. Create public GitHub repo **VonzyCelin/vela-deep-survey** (after 2026-12-04T12:00:00Z —
